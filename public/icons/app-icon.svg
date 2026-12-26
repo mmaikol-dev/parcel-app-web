@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Meridian Dispatch</title>
+  <rect width="512" height="512" fill="#141B23" />
+  <path
+    d="M104 368V144h72l80 111 80-111h72v224h-64V244l-88 116-88-116v124z"
+    fill="#C8F169"
+  />
+  <circle cx="386" cy="126" r="31" fill="#FF8A5B" stroke="#141B23" stroke-width="12" />
+</svg>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#141B23" />
+        <title>Offline · Meridian Dispatch</title>
+        <style>
+            :root {
+                color-scheme: dark;
+                font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+                background: #141b23;
+                color: #f5f7f2;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                min-height: 100svh;
+                margin: 0;
+                display: grid;
+                place-items: center;
+                padding: 24px;
+            }
+
+            main {
+                width: min(100%, 420px);
+                padding: 32px;
+                border: 1px solid rgb(255 255 255 / 12%);
+                border-radius: 24px;
+                background: #1b242e;
+                text-align: center;
+            }
+
+            img {
+                width: 76px;
+                height: 76px;
+                margin-bottom: 20px;
+                border-radius: 20px;
+            }
+
+            h1 {
+                margin: 0;
+                font-size: 24px;
+                letter-spacing: -0.04em;
+            }
+
+            p {
+                margin: 12px 0 24px;
+                color: rgb(245 247 242 / 66%);
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            button {
+                min-height: 44px;
+                padding: 0 18px;
+                border: 0;
+                border-radius: 999px;
+                background: #c8f169;
+                color: #141b23;
+                font: inherit;
+                font-size: 13px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body>
+        <main>
+            <img src="/icons/icon-192.png" alt="" />
+            <h1>You’re offline</h1>
+            <p>
+                Reconnect to view parcels and delivery updates. Your private
+                parcel data is not stored on this device for offline use.
+            </p>
+            <button type="button" onclick="window.location.reload()">
+                Try again
+            </button>
+        </main>
+    </body>
+</html>

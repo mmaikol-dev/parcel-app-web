@@ -1,0 +1,21 @@
+bash: command substitution: line 1: syntax error near unexpected token `)'
+bash: command substitution: line 1: `? Simpler: pass a prop or use CSS class on wrapper). Let's add an optional '
+Command 'prop' not found, did you mean:
+  command 'pdrop' from snap pdrop (2.1.0)
+  command 'krop' from snap krop (0.6.0)
+  command 'proc' from snap proc (0.4.0)
+  command 'proj' from deb proj-bin (9.3.1-1)
+  command 'sprop' from deb suckless-tools (47-1)
+  command 'pro' from deb ubuntu-pro-client (37.2ubuntu~24.04)
+  command 'pro' from deb ubuntu-advantage-tools (30.1)
+  command 'prep' from deb loki (2.4.7.4-10)
+  command 'xprop' from deb x11-utils (7.7+6)
+  command 'kprop' from deb krb5-admin-server (1.20.1-6ubuntu2.6)
+  command 'ptop' from deb fp-utils-3.2.2 (3.2.2+dfsg-28)
+  command 'ptop' from deb px (3.3.1-1)
+  command 'hprop' from deb heimdal-kdc (7.8.git20221117.28daf24+dfsg-3ubuntu4)
+  command 'krop' from deb krop (0.6.0-2ubuntu1)
+  command 'grop' from deb grop (2:0.10-1.2)
+See 'snap info <snapname>' for additional versions.
+**Tool:: command not found
+**Input:**: command not found
