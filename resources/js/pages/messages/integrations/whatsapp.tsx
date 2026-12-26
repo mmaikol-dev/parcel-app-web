@@ -61,7 +61,7 @@ export default function WhatsappIntegration({
                     >
                         {({ errors, processing }) => (
                             <>
-                                <div className="grid gap-4 md:grid-cols-2">
+                                <div className="grid grid-cols-2 gap-4">
                                     <FormField
                                         name="business_account_id"
                                         label="WhatsApp Business Account ID"
@@ -144,7 +144,7 @@ export default function WhatsappIntegration({
                                         }
                                         hint="Choose a private token to use when verifying the Meta webhook."
                                         error={errors.webhook_verify_token}
-                                        className="md:col-span-2"
+                                        className="col-span-2"
                                     />
                                 </div>
 

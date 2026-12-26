@@ -51,7 +51,7 @@ export default function CreateRoute({
                                 <h2 className="mt-1 text-[15px] font-semibold tracking-[-0.02em]">
                                     Route details
                                 </h2>
-                                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                                <div className="mt-4 grid grid-cols-2 gap-4">
                                     <FormField
                                         name="code"
                                         label="Route code"
@@ -107,7 +107,7 @@ export default function CreateRoute({
                                         name="notes"
                                         label="Driver notes"
                                         placeholder="Loading order, delivery window…"
-                                        className="sm:col-span-2"
+                                        className="col-span-2"
                                         error={errors.notes}
                                     />
                                 </div>

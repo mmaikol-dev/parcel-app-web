@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\User;
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
@@ -23,6 +26,20 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        VerifyEmail::toMailUsing(function (User $notifiable, string $url): MailMessage {
+            $viewData = [
+                'appName' => config('app.name', 'Meridian Dispatch'),
+                'name' => $notifiable->name ?? 'there',
+                'url' => $url,
+                'expiresInMinutes' => config('auth.verification.expire', 60),
+            ];
+
+            return (new MailMessage)
+                ->subject('Verify your email address')
+                ->view('emails.auth.verify-email', $viewData)
+                ->text('emails.auth.verify-email-text', $viewData);
+        });
+
         $this->configureDefaults();
     }
 

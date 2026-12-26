@@ -31,7 +31,7 @@ export function FormField({
     className,
 }: FormFieldProps) {
     return (
-        <div className={cn('space-y-1.5', className)}>
+        <div className={cn('min-w-0 space-y-1.5', className)}>
             <Label htmlFor={name} className="eyebrow flex items-center gap-1">
                 {label}
                 {required && <span className="text-destructive">*</span>}

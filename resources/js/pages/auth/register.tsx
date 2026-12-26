@@ -35,7 +35,7 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
                             />
                         )}
 
-                        <div className="grid gap-5">
+                        <div className="grid grid-cols-2 gap-5 sm:grid-cols-1">
                             <div className="grid gap-2">
                                 <Label
                                     htmlFor="name"
@@ -121,7 +121,7 @@ export default function Register({ passwordRules, teamInvitation }: Props) {
 
                             <Button
                                 type="submit"
-                                className="mt-2 h-11 w-full bg-[var(--ink)] text-background transition-transform duration-300 hover:-translate-y-0.5 hover:bg-[var(--ink-soft)] dark:bg-[var(--signal)] dark:text-[var(--ink)] dark:hover:bg-[var(--signal)]"
+                                className="col-span-2 mt-2 h-11 w-full bg-[var(--ink)] text-background transition-transform duration-300 hover:-translate-y-0.5 hover:bg-[var(--ink-soft)] sm:col-span-1 dark:bg-[var(--signal)] dark:text-[var(--ink)] dark:hover:bg-[var(--signal)]"
                                 tabIndex={5}
                                 data-test="register-user-button"
                             >

@@ -205,7 +205,13 @@ export function ScrollStory({
             ? scroller.current.clientHeight
             : window.innerHeight;
         const wide = (rootRef.current?.clientWidth ?? 0) >= WIDE;
-        const stuck = wide ? 0 : (stickyRef.current?.offsetHeight ?? 0);
+        const stickyPicture = stickyRef.current;
+        const stuck = wide
+            ? 0
+            : (stickyPicture?.offsetHeight ?? 0) +
+              (stickyPicture
+                  ? Number.parseFloat(getComputedStyle(stickyPicture).top) || 0
+                  : 0);
         return top + stuck + (height - stuck) * (wide ? 0.5 : 0.42);
     };
 
@@ -306,7 +312,7 @@ export function ScrollStory({
                 {/* The picture: beside the steps when there's room, stuck to the top when there isn't. */}
                 <div
                     ref={stickyRef}
-                    className={`sticky top-0 z-10 -mx-2 flex h-[calc(var(--story-h)*0.46)] flex-col items-center justify-center gap-3 border-b border-border bg-background px-2 @min-[520px]:mx-0 @min-[520px]:h-[var(--story-h)] @min-[520px]:border-b-0 @min-[520px]:bg-transparent @min-[520px]:px-0 ${
+                    className={`sticky top-40 z-10 -mx-2 flex h-[calc(var(--story-h)*0.46)] flex-col items-center justify-center gap-3 border-b border-border bg-background px-2 @min-[520px]:top-16 @min-[520px]:mx-0 @min-[520px]:h-[calc(var(--story-h)-4rem)] @min-[520px]:border-b-0 @min-[520px]:bg-transparent @min-[520px]:px-0 ${
                         side === 'end' ? '@min-[520px]:order-last' : ''
                     }`}
                 >
@@ -350,7 +356,7 @@ export function ScrollStory({
                                     stepRefs.current[i] = el;
                                 }}
                                 aria-current={on ? 'step' : undefined}
-                                className="relative min-h-[calc(var(--story-h)*0.42)] pl-7 @min-[520px]:min-h-[calc(var(--story-h)*0.55)]"
+                                className="relative min-h-[calc(var(--story-h)*0.46)] pl-7 @min-[520px]:min-h-[calc(var(--story-h)*0.58)]"
                             >
                                 <span
                                     ref={(el) => {
@@ -380,11 +386,12 @@ export function ScrollStory({
                                             ? 'none'
                                             : `opacity 400ms ${EASE}`,
                                     }}
+                                    className="rounded-2xl border border-border bg-card p-5 shadow-sm @min-[520px]:p-6"
                                 >
                                     <p className="text-[11.5px] leading-4 text-muted-foreground tabular-nums">
                                         {pad(i + 1)}
                                     </p>
-                                    <h3 className="mt-1.5 text-[18px] leading-tight font-semibold tracking-tight text-foreground @min-[520px]:text-[20px]">
+                                    <h3 className="mt-1.5 text-[19px] leading-tight font-semibold tracking-tight text-foreground @min-[520px]:text-[21px]">
                                         <button
                                             type="button"
                                             onClick={() => jump(i)}
@@ -394,7 +401,7 @@ export function ScrollStory({
                                         </button>
                                     </h3>
                                     {s.body && (
-                                        <div className="mt-2 max-w-[36ch] text-[13.5px] leading-relaxed text-muted-foreground">
+                                        <div className="mt-2 max-w-[36ch] text-[14px] leading-relaxed text-muted-foreground">
                                             {s.body}
                                         </div>
                                     )}

@@ -82,6 +82,10 @@ class FortifyServiceProvider extends ServiceProvider
 
         Fortify::verifyEmailView(fn (Request $request) => Inertia::render('auth/verify-email', [
             'status' => $request->session()->get('status'),
+            'whatsappVerificationAvailable' => filled(config('services.whatsapp_verification.access_token'))
+                && filled(config('services.whatsapp_verification.phone_number_id'))
+                && filled(config('services.whatsapp_verification.template_name')),
+            'whatsappCodeExpiresInMinutes' => (int) config('services.whatsapp_verification.expire_minutes', 10),
         ]));
 
         Fortify::registerView(fn (Request $request) => Inertia::render('auth/register', [
@@ -113,6 +117,18 @@ class FortifyServiceProvider extends ServiceProvider
 
             return Limit::perMinute(10)->by(
                 ($credentialId ?: $request->session()->getId()).'|'.$request->ip(),
+            );
+        });
+
+        RateLimiter::for('whatsapp-verification-send', function (Request $request) {
+            return Limit::perMinutes(10, 3)->by(
+                $request->user()?->getAuthIdentifier().'|'.$request->ip(),
+            );
+        });
+
+        RateLimiter::for('whatsapp-verification-check', function (Request $request) {
+            return Limit::perMinutes(10, 10)->by(
+                $request->user()?->getAuthIdentifier().'|'.$request->ip(),
             );
         });
     }

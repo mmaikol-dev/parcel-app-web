@@ -18,6 +18,22 @@ test('sends verification notification', function () {
     Notification::assertSentTo($user, VerifyEmail::class);
 });
 
+test('verification notification uses the branded animated email template', function () {
+    $user = User::factory()->unverified()->create(['name' => 'Maikol']);
+
+    $mail = (new VerifyEmail)->toMail($user);
+    $html = view($mail->view['html'], $mail->data())->render();
+    $text = view($mail->view['text'], $mail->data())->render();
+
+    expect($mail->subject)->toBe('Verify your email address')
+        ->and($html)->toContain(config('app.name'))
+        ->and($html)->toContain('Let’s verify your email.')
+        ->and($html)->toContain('Verify email address')
+        ->and($html)->toContain('@keyframes verify-glow')
+        ->and($text)->toContain('Verify email address')
+        ->and($text)->toContain('Hi Maikol,');
+});
+
 test('uses the Resend transport for the default mailer', function () {
     config([
         'mail.default' => 'resend',

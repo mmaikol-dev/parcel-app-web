@@ -22,6 +22,17 @@ return [
         'key' => env('RESEND_API_KEY'),
     ],
 
+    'meta_graph_version' => env('META_GRAPH_VERSION', 'v27.0'),
+
+    'whatsapp_verification' => [
+        'access_token' => env('WHATSAPP_VERIFICATION_ACCESS_TOKEN'),
+        'phone_number_id' => env('WHATSAPP_VERIFICATION_PHONE_NUMBER_ID'),
+        'template_name' => env('WHATSAPP_VERIFICATION_TEMPLATE_NAME', 'verification_code'),
+        'template_language' => env('WHATSAPP_VERIFICATION_TEMPLATE_LANGUAGE', 'en_US'),
+        'expire_minutes' => (int) env('WHATSAPP_VERIFICATION_EXPIRE_MINUTES', 10),
+        'max_attempts' => (int) env('WHATSAPP_VERIFICATION_MAX_ATTEMPTS', 5),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),

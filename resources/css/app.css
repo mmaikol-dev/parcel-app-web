@@ -370,6 +370,51 @@ html {
     }
 }
 
+@keyframes welcome-float {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -9px;
+    }
+}
+
+@keyframes platform-route-flow {
+    to {
+        stroke-dashoffset: -20;
+    }
+}
+
+@keyframes platform-route-pulse {
+    0%,
+    100% {
+        opacity: 0.55;
+        transform: scale(0.78);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.platform-route-flow {
+    stroke-dasharray: 3 7;
+    animation: platform-route-flow 2.4s linear infinite;
+}
+
+.platform-route-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: platform-route-pulse 2.2s ease-in-out infinite;
+}
+
+.welcome-float {
+    animation: welcome-float 5.8s ease-in-out infinite;
+}
+
 .welcome-scan-item {
     animation: welcome-scan-in 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -387,6 +432,15 @@ html {
     }
 
     .welcome-scan-item {
+        animation: none;
+    }
+
+    .welcome-float {
+        animation: none;
+    }
+
+    .platform-route-flow,
+    .platform-route-node {
         animation: none;
     }
 }

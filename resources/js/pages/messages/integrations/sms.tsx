@@ -67,13 +67,13 @@ export default function SmsIntegration({ connection }: SmsIntegrationProps) {
                     >
                         {({ errors, processing }) => (
                             <>
-                                <div className="grid gap-4 md:grid-cols-2">
+                                <div className="grid grid-cols-2 gap-4">
                                     <FormField
                                         name="provider"
                                         label="SMS provider"
                                         required
                                         error={errors.provider}
-                                        className="md:col-span-2"
+                                        className="col-span-2"
                                     >
                                         <select
                                             id="provider"

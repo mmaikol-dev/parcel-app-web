@@ -214,7 +214,7 @@ export default function ShowParcel({
                                 >
                                     {({ errors, processing }) => (
                                         <>
-                                            <div className="grid gap-3 sm:grid-cols-2">
+                                            <div className="grid grid-cols-2 gap-3">
                                                 <FormSelect
                                                     name="status"
                                                     label="New status"
@@ -283,32 +283,38 @@ export default function ShowParcel({
                             >
                                 {({ errors, processing }) => (
                                     <>
-                                        <FormSelect
-                                            name="courier_id"
-                                            label="Courier"
-                                            defaultValue={
-                                                parcel.courierId ?? ''
-                                            }
-                                            options={couriers.map(
-                                                (courier) => ({
-                                                    value: courier.id,
-                                                    label: courier.name,
-                                                }),
-                                            )}
-                                            placeholder="Unassigned"
-                                            error={errors.courier_id}
-                                        />
-                                        <FormSelect
-                                            name="route_id"
-                                            label="Route"
-                                            defaultValue={parcel.routeId ?? ''}
-                                            options={routes.map((route) => ({
-                                                value: route.id,
-                                                label: `${route.code} · ${route.name}`,
-                                            }))}
-                                            placeholder="No route"
-                                            error={errors.route_id}
-                                        />
+                                        <div className="grid grid-cols-2 gap-3">
+                                            <FormSelect
+                                                name="courier_id"
+                                                label="Courier"
+                                                defaultValue={
+                                                    parcel.courierId ?? ''
+                                                }
+                                                options={couriers.map(
+                                                    (courier) => ({
+                                                        value: courier.id,
+                                                        label: courier.name,
+                                                    }),
+                                                )}
+                                                placeholder="Unassigned"
+                                                error={errors.courier_id}
+                                            />
+                                            <FormSelect
+                                                name="route_id"
+                                                label="Route"
+                                                defaultValue={
+                                                    parcel.routeId ?? ''
+                                                }
+                                                options={routes.map(
+                                                    (route) => ({
+                                                        value: route.id,
+                                                        label: `${route.code} · ${route.name}`,
+                                                    }),
+                                                )}
+                                                placeholder="No route"
+                                                error={errors.route_id}
+                                            />
+                                        </div>
                                         <div className="flex items-center justify-between gap-2 pt-1">
                                             <span className="text-[11px] text-muted-foreground">
                                                 {defaultTransport ??
@@ -461,7 +467,7 @@ export default function ShowParcel({
                         <h2 className="mt-1 text-[15px] font-semibold tracking-[-0.02em]">
                             Sender &amp; recipient
                         </h2>
-                        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                        <div className="mt-4 grid grid-cols-2 gap-3">
                             <AddressBlock
                                 eyebrow="From"
                                 name={parcel.senderName}

@@ -10,6 +10,7 @@ import {
 import { useEffect, useState } from 'react';
 import { CopyButton } from '@/components/copy-button';
 import AppLogoIcon from '@/components/app-logo-icon';
+import { PwaInstallPrompt } from '@/components/pwa-install-prompt';
 import { useAppearance } from '@/hooks/use-appearance';
 import { home } from '@/routes';
 import tracking from '@/routes/tracking';
@@ -271,24 +272,27 @@ export default function AuthSplitLayout({
                         <span className="size-1.5 rounded-full bg-[var(--signal)]" />
                         {eyebrow ?? content.eyebrow}
                     </span>
-                    <button
-                        type="button"
-                        aria-label={`Switch to ${resolvedAppearance === 'dark' ? 'light' : 'dark'} theme`}
-                        onClick={() =>
-                            updateAppearance(
-                                resolvedAppearance === 'dark'
-                                    ? 'light'
-                                    : 'dark',
-                            )
-                        }
-                        className="ml-auto flex size-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                        {resolvedAppearance === 'dark' ? (
-                            <Sun className="size-4" />
-                        ) : (
-                            <Moon className="size-4" />
-                        )}
-                    </button>
+                    <div className="ml-auto flex items-center gap-2">
+                        <PwaInstallPrompt />
+                        <button
+                            type="button"
+                            aria-label={`Switch to ${resolvedAppearance === 'dark' ? 'light' : 'dark'} theme`}
+                            onClick={() =>
+                                updateAppearance(
+                                    resolvedAppearance === 'dark'
+                                        ? 'light'
+                                        : 'dark',
+                                )
+                            }
+                            className="flex size-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            {resolvedAppearance === 'dark' ? (
+                                <Sun className="size-4" />
+                            ) : (
+                                <Moon className="size-4" />
+                            )}
+                        </button>
+                    </div>
                 </div>
 
                 <div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center py-10">

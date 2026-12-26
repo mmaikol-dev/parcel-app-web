@@ -23,6 +23,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AnnouncementPill } from '@/components/announcement-pill';
 import AppLogoIcon from '@/components/app-logo-icon';
+import { PwaInstallPrompt } from '@/components/pwa-install-prompt';
 import { FaqAccordion } from '@/components/faq-accordion';
 import { FeatureTabs } from '@/components/feature-tabs';
 import { NewsletterFooter } from '@/components/newsletter-footer';
@@ -138,6 +139,47 @@ function SectionHeading({
                 </p>
             )}
         </Reveal>
+    );
+}
+
+function SectionAccents({
+    first,
+    second,
+    className = 'z-0',
+}: {
+    first: ReactNode;
+    second: ReactNode;
+    className?: string;
+}) {
+    return (
+        <div
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 overflow-hidden ${className}`}
+        >
+            <svg
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                className="absolute inset-0 size-full opacity-[0.14]"
+            >
+                <path
+                    d="M100 2C72 15 92 34 72 48s-6 31-30 37S16 92 0 99"
+                    fill="none"
+                    stroke="var(--signal)"
+                    strokeDasharray="1 2.5"
+                    strokeLinecap="round"
+                    strokeWidth=".45"
+                />
+            </svg>
+            <div className="welcome-float absolute top-7 right-5 grid size-10 place-items-center rounded-[14px] border border-border/80 bg-card/85 text-[var(--chart-2)] shadow-[0_10px_24px_-12px_rgb(20_27_35/0.4)] backdrop-blur-sm sm:right-8">
+                {first}
+            </div>
+            <div
+                className="welcome-float absolute bottom-7 left-5 grid size-9 place-items-center rounded-xl border border-border/70 bg-card/80 text-[var(--chart-3)] shadow-[0_9px_22px_-12px_rgb(20_27_35/0.38)] backdrop-blur-sm sm:left-8"
+                style={{ animationDelay: '-2.4s' }}
+            >
+                {second}
+            </div>
+        </div>
     );
 }
 
@@ -857,6 +899,7 @@ function Header({
                 </nav>
 
                 <div className="flex items-center gap-2">
+                    <PwaInstallPrompt />
                     <button
                         type="button"
                         aria-label={`Switch to ${resolvedAppearance === 'dark' ? 'light' : 'dark'} theme`}
@@ -980,11 +1023,17 @@ export default function Welcome({ auth, currentTeam, stats }: WelcomeProps) {
                                     <h1 className="mt-8 text-[44px] leading-[1.02] font-medium tracking-[-0.045em] text-[var(--ink)] sm:text-[62px] lg:text-[68px]">
                                         Every parcel,
                                         <br />
-                                        <span className="relative inline-block">
+                                        <span
+                                            className="relative inline-block"
+                                            style={{
+                                                textShadow:
+                                                    '0 0 16px color-mix(in oklab, var(--signal) 22%, transparent), 0 0 34px color-mix(in oklab, var(--chart-3) 12%, transparent)',
+                                            }}
+                                        >
                                             accounted for.
                                             <span
                                                 aria-hidden="true"
-                                                className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-[var(--signal)]"
+                                                className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-[var(--signal)] opacity-75 shadow-[0_0_12px_color-mix(in_oklab,var(--signal)_35%,transparent)]"
                                             />
                                         </span>
                                     </h1>
@@ -1055,14 +1104,94 @@ export default function Welcome({ auth, currentTeam, stats }: WelcomeProps) {
                                 </Reveal>
                             </div>
 
-                            <Reveal delay={200} className="lg:pl-4">
+                            <Reveal
+                                delay={200}
+                                className="relative isolate lg:pl-4"
+                            >
+                                <div
+                                    aria-hidden="true"
+                                    className="pointer-events-none absolute inset-0 z-10"
+                                >
+                                    <svg
+                                        viewBox="0 0 460 420"
+                                        preserveAspectRatio="none"
+                                        className="absolute -inset-x-5 top-4 h-[calc(100%-2rem)] w-[calc(100%+2.5rem)] opacity-35"
+                                    >
+                                        <path
+                                            d="M30 310C72 310 64 76 174 76s95 210 174 210 53-90 82-90"
+                                            fill="none"
+                                            stroke="var(--signal)"
+                                            strokeDasharray="3 8"
+                                            strokeLinecap="round"
+                                            strokeWidth="2"
+                                        />
+                                        <circle
+                                            cx="30"
+                                            cy="310"
+                                            r="4"
+                                            fill="var(--chart-2)"
+                                        />
+                                        <circle
+                                            cx="430"
+                                            cy="196"
+                                            r="4"
+                                            fill="var(--chart-3)"
+                                        />
+                                    </svg>
+                                    <div className="welcome-float absolute -top-6 right-4 grid size-14 place-items-center rounded-2xl border border-white/70 bg-card shadow-[0_14px_32px_-12px_rgb(20_27_35/0.38),inset_0_1px_0_rgb(255_255_255/0.8)] dark:border-white/10 dark:shadow-[0_14px_32px_-12px_rgb(0_0_0/0.65),inset_0_1px_0_rgb(255_255_255/0.12)]">
+                                        <svg
+                                            viewBox="0 0 48 48"
+                                            className="size-9 drop-shadow-[0_5px_4px_rgb(20_27_35/0.2)]"
+                                        >
+                                            <path
+                                                d="m24 5 17 9.5v19L24 43 7 33.5v-19L24 5Z"
+                                                fill="var(--signal)"
+                                            />
+                                            <path
+                                                d="M24 24 7 14.5m17 9.5 17-9.5M24 24v19"
+                                                fill="none"
+                                                stroke="var(--ink)"
+                                                strokeLinecap="round"
+                                                strokeLinejoin="round"
+                                                strokeOpacity=".64"
+                                                strokeWidth="1.7"
+                                            />
+                                            <path
+                                                d="m24 5 17 9.5-17 9.5L7 14.5 24 5Z"
+                                                fill="var(--signal-soft)"
+                                                opacity=".9"
+                                            />
+                                            <path
+                                                d="m24 24 17-9.5v19L24 43V24Z"
+                                                fill="var(--chart-3)"
+                                                opacity=".52"
+                                            />
+                                        </svg>
+                                    </div>
+                                    <div
+                                        className="welcome-float absolute top-[38%] -left-4 grid size-11 rotate-[-9deg] place-items-center rounded-2xl border border-border/80 bg-card/95 text-[var(--chart-2)] shadow-[0_12px_28px_-12px_rgb(20_27_35/0.45)] backdrop-blur-sm"
+                                        style={{ animationDelay: '-1.6s' }}
+                                    >
+                                        <ScanLine className="size-5" />
+                                    </div>
+                                    <div
+                                        className="welcome-float absolute right-[-12px] bottom-[17%] grid size-12 rotate-[8deg] place-items-center rounded-2xl border border-border/80 bg-card/95 text-[var(--chart-3)] shadow-[0_12px_28px_-12px_rgb(20_27_35/0.45)] backdrop-blur-sm"
+                                        style={{ animationDelay: '-3.2s' }}
+                                    >
+                                        <Truck className="size-5" />
+                                    </div>
+                                </div>
                                 <HeroDemo />
                             </Reveal>
                         </div>
                     </section>
 
-                    <section className="border-y border-border bg-card/50">
-                        <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
+                    <section className="relative isolate overflow-hidden border-y border-border bg-card/50">
+                        <SectionAccents
+                            first={<Package className="size-[18px]" />}
+                            second={<Radio className="size-4" />}
+                        />
+                        <div className="relative z-10 mx-auto max-w-6xl px-5 py-12 sm:px-8">
                             <p className="eyebrow mb-6 text-center">
                                 Live from the workspace
                             </p>
@@ -1091,59 +1220,112 @@ export default function Welcome({ auth, currentTeam, stats }: WelcomeProps) {
 
                     <section
                         id="platform"
-                        className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32"
+                        className="relative isolate mx-auto max-w-6xl overflow-hidden px-5 py-24 sm:px-8 sm:py-32"
                     >
-                        <SectionHeading
-                            eyebrow="The platform"
-                            title={
-                                <>
-                                    One control room for the
-                                    <br className="hidden sm:block" /> whole
-                                    delivery
-                                </>
-                            }
-                            description="From the first waybill to the final scan, every part of the operation shares the same record."
+                        <SectionAccents
+                            first={<Truck className="size-[18px]" />}
+                            second={<ScanLine className="size-4" />}
                         />
-
-                        <Reveal delay={100} className="mt-14">
-                            <FeatureTabs
-                                autoplay={5200}
-                                tabs={[
-                                    {
-                                        id: 'dashboard',
-                                        label: 'Dashboard',
-                                        content: <DashboardPanel />,
-                                    },
-                                    {
-                                        id: 'parcels',
-                                        label: 'Parcels',
-                                        content: <ParcelsPanel />,
-                                    },
-                                    {
-                                        id: 'routes',
-                                        label: 'Routes & couriers',
-                                        content: <RoutesPanel />,
-                                    },
-                                    {
-                                        id: 'messaging',
-                                        label: 'Messaging',
-                                        content: <IntegrationsPanel />,
-                                    },
-                                    {
-                                        id: 'teams',
-                                        label: 'Team access',
-                                        content: <TeamPanel />,
-                                    },
-                                ]}
+                        <svg
+                            aria-hidden="true"
+                            viewBox="0 0 280 150"
+                            fill="none"
+                            className="pointer-events-none absolute top-[34%] right-5 z-0 hidden w-56 text-[var(--signal)] opacity-25 sm:block lg:right-12 lg:w-64"
+                        >
+                            <path
+                                d="M12 112C56 112 48 38 100 38S143 118 192 118 226 48 268 48"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                                className="platform-route-flow"
                             />
-                        </Reveal>
+                            <circle
+                                cx="12"
+                                cy="112"
+                                r="5"
+                                fill="currentColor"
+                            />
+                            <circle
+                                cx="100"
+                                cy="38"
+                                r="6"
+                                fill="currentColor"
+                                className="platform-route-node"
+                            />
+                            <rect
+                                x="250"
+                                y="30"
+                                width="28"
+                                height="28"
+                                rx="8"
+                                fill="var(--background)"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                            />
+                            <path
+                                d="M257 39h14v10h-14zM257 42h14M261 39v10"
+                                stroke="currentColor"
+                                strokeWidth="1.25"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+                        <div className="relative z-10">
+                            <SectionHeading
+                                eyebrow="The platform"
+                                title={
+                                    <>
+                                        One control room for the
+                                        <br className="hidden sm:block" /> whole
+                                        delivery
+                                    </>
+                                }
+                                description="From the first waybill to the final scan, every part of the operation shares the same record."
+                            />
+
+                            <Reveal delay={100} className="mt-14">
+                                <FeatureTabs
+                                    scrollControlled
+                                    tabs={[
+                                        {
+                                            id: 'dashboard',
+                                            label: 'Dashboard',
+                                            content: <DashboardPanel />,
+                                        },
+                                        {
+                                            id: 'parcels',
+                                            label: 'Parcels',
+                                            content: <ParcelsPanel />,
+                                        },
+                                        {
+                                            id: 'routes',
+                                            label: 'Routes & couriers',
+                                            content: <RoutesPanel />,
+                                        },
+                                        {
+                                            id: 'messaging',
+                                            label: 'Messaging',
+                                            content: <IntegrationsPanel />,
+                                        },
+                                        {
+                                            id: 'teams',
+                                            label: 'Team access',
+                                            content: <TeamPanel />,
+                                        },
+                                    ]}
+                                />
+                            </Reveal>
+                        </div>
                     </section>
 
                     <section
                         id="how-it-works"
-                        className="border-y border-border bg-background py-24 sm:py-32"
+                        className="relative isolate border-y border-border bg-background py-24 sm:py-32"
                     >
-                        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+                        <SectionAccents
+                            first={<ScanLine className="size-[18px]" />}
+                            second={<Truck className="size-4" />}
+                        />
+                        <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
                             <SectionHeading
                                 eyebrow="How it works"
                                 title="Follow a parcel, end to end"
@@ -1181,9 +1363,13 @@ export default function Welcome({ auth, currentTeam, stats }: WelcomeProps) {
 
                     <section
                         id="track"
-                        className="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32"
+                        className="relative isolate mx-auto max-w-6xl overflow-hidden px-5 py-24 sm:px-8 sm:py-32"
                     >
-                        <div className="surface grid items-center gap-10 p-7 sm:p-12 lg:grid-cols-[0.9fr_1.1fr]">
+                        <SectionAccents
+                            first={<Radio className="size-[18px]" />}
+                            second={<Package className="size-4" />}
+                        />
+                        <div className="surface relative z-10 grid items-center gap-10 p-7 sm:p-12 lg:grid-cols-[0.9fr_1.1fr]">
                             <Reveal>
                                 <p className="eyebrow text-[var(--ink)] dark:text-[var(--signal)]">
                                     Public tracking
@@ -1269,9 +1455,13 @@ export default function Welcome({ auth, currentTeam, stats }: WelcomeProps) {
 
                     <section
                         id="faq"
-                        className="border-t border-border bg-card/40 py-24 sm:py-32"
+                        className="relative isolate overflow-hidden border-t border-border bg-card/40 py-24 sm:py-32"
                     >
-                        <div className="mx-auto grid max-w-5xl gap-12 px-5 sm:px-8 md:grid-cols-[0.8fr_1.2fr]">
+                        <SectionAccents
+                            first={<ShieldCheck className="size-[18px]" />}
+                            second={<MessageSquareText className="size-4" />}
+                        />
+                        <div className="relative z-10 mx-auto grid max-w-5xl gap-12 px-5 sm:px-8 md:grid-cols-[0.8fr_1.2fr]">
                             <Reveal>
                                 <p className="eyebrow text-[var(--ink)] dark:text-[var(--signal)]">
                                     Details
@@ -1333,81 +1523,93 @@ export default function Welcome({ auth, currentTeam, stats }: WelcomeProps) {
                     </section>
                 </main>
 
-                <NewsletterFooter
-                    brand={{
-                        name: 'Meridian',
-                        href: home().url,
-                        tagline: 'Parcel operations, accounted for.',
-                        logo: (
-                            <AppLogoIcon className="size-4 text-[var(--ink)] dark:text-[var(--signal)]" />
-                        ),
-                    }}
-                    status={{
-                        state: 'operational',
-                        label: 'Tracking online',
-                        href: tracking.index().url,
-                    }}
-                    columns={[
-                        {
-                            title: 'Platform',
-                            links: [
-                                {
-                                    label: 'Dashboard',
-                                    onClick: () => router.visit(dashboardUrl),
-                                },
-                                {
-                                    label: 'Parcels',
-                                    href: '#platform',
-                                },
-                                {
-                                    label: 'Delivery routes',
-                                    href: '#how-it-works',
-                                },
-                                {
-                                    label: 'Messaging',
-                                    href: '#platform',
-                                },
-                            ],
-                        },
-                        {
-                            title: 'Track',
-                            links: [
-                                {
-                                    label: 'Public lookup',
-                                    href: tracking.index().url,
-                                },
-                                {
-                                    label: 'How scans work',
-                                    href: '#how-it-works',
-                                },
-                                { label: 'FAQ', href: '#faq' },
-                            ],
-                        },
-                        {
-                            title: 'Account',
-                            links: auth.user
-                                ? [
-                                      {
-                                          label: 'Open dashboard',
-                                          onClick: () =>
-                                              router.visit(dashboardUrl),
-                                      },
-                                      {
-                                          label: 'Settings',
-                                          href: '/settings/profile',
-                                      },
-                                  ]
-                                : [
-                                      { label: 'Log in', href: login().url },
-                                      {
-                                          label: 'Create an account',
-                                          href: register().url,
-                                      },
-                                  ],
-                        },
-                    ]}
-                    wordmark="MERIDIAN"
-                />
+                <div className="relative isolate">
+                    <SectionAccents
+                        first={<Package className="size-[18px]" />}
+                        second={<Truck className="size-4" />}
+                        className="z-20"
+                    />
+                    <NewsletterFooter
+                        className="relative z-10"
+                        brand={{
+                            name: 'Meridian',
+                            href: home().url,
+                            tagline: 'Parcel operations, accounted for.',
+                            logo: (
+                                <AppLogoIcon className="size-4 text-[var(--ink)] dark:text-[var(--signal)]" />
+                            ),
+                        }}
+                        status={{
+                            state: 'operational',
+                            label: 'Tracking online',
+                            href: tracking.index().url,
+                        }}
+                        columns={[
+                            {
+                                title: 'Platform',
+                                links: [
+                                    {
+                                        label: 'Dashboard',
+                                        onClick: () =>
+                                            router.visit(dashboardUrl),
+                                    },
+                                    {
+                                        label: 'Parcels',
+                                        href: '#platform',
+                                    },
+                                    {
+                                        label: 'Delivery routes',
+                                        href: '#how-it-works',
+                                    },
+                                    {
+                                        label: 'Messaging',
+                                        href: '#platform',
+                                    },
+                                ],
+                            },
+                            {
+                                title: 'Track',
+                                links: [
+                                    {
+                                        label: 'Public lookup',
+                                        href: tracking.index().url,
+                                    },
+                                    {
+                                        label: 'How scans work',
+                                        href: '#how-it-works',
+                                    },
+                                    { label: 'FAQ', href: '#faq' },
+                                ],
+                            },
+                            {
+                                title: 'Account',
+                                links: auth.user
+                                    ? [
+                                          {
+                                              label: 'Open dashboard',
+                                              onClick: () =>
+                                                  router.visit(dashboardUrl),
+                                          },
+                                          {
+                                              label: 'Settings',
+                                              href: '/settings/profile',
+                                          },
+                                      ]
+                                    : [
+                                          {
+                                              label: 'Log in',
+                                              href: login().url,
+                                          },
+                                          {
+                                              label: 'Create an account',
+                                              href: register().url,
+                                          },
+                                      ],
+                            },
+                        ]}
+                        wordmark="MERIDIAN"
+                    />
+                </div>
             </div>
         </>
     );

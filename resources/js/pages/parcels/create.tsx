@@ -55,7 +55,7 @@ export default function CreateParcel({
                                 <h2 className="mt-1 text-[15px] font-semibold tracking-[-0.02em]">
                                     Shipment details
                                 </h2>
-                                <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                                <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
                                     <FormSelect
                                         name="service_level"
                                         label="Service level"
@@ -128,7 +128,7 @@ export default function CreateParcel({
                                     <h2 className="mt-1 text-[15px] font-semibold tracking-[-0.02em]">
                                         Sender
                                     </h2>
-                                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                                    <div className="mt-4 grid grid-cols-2 gap-4">
                                         <FormField
                                             name="sender_name"
                                             label="Full name"
@@ -157,7 +157,7 @@ export default function CreateParcel({
                                             name="sender_address"
                                             label="Street address"
                                             required
-                                            className="sm:col-span-2"
+                                            className="col-span-2"
                                             error={errors.sender_address}
                                         />
                                         <FormField
@@ -175,7 +175,7 @@ export default function CreateParcel({
                                     <h2 className="mt-1 text-[15px] font-semibold tracking-[-0.02em]">
                                         Recipient
                                     </h2>
-                                    <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                                    <div className="mt-4 grid grid-cols-2 gap-4">
                                         <FormField
                                             name="recipient_name"
                                             label="Full name"
@@ -204,7 +204,7 @@ export default function CreateParcel({
                                             name="recipient_address"
                                             label="Street address"
                                             required
-                                            className="sm:col-span-2"
+                                            className="col-span-2"
                                             error={errors.recipient_address}
                                         />
                                         <FormField
@@ -221,7 +221,7 @@ export default function CreateParcel({
                                 <h2 className="mt-1 text-[15px] font-semibold tracking-[-0.02em]">
                                     Assignment &amp; delivery window
                                 </h2>
-                                <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                                <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
                                     <FormSelect
                                         name="courier_id"
                                         label="Courier"
@@ -255,7 +255,7 @@ export default function CreateParcel({
                                         name="notes"
                                         label="Handling notes"
                                         placeholder="Leave with reception…"
-                                        className="sm:col-span-3"
+                                        className="col-span-2 sm:col-span-3"
                                         error={errors.notes}
                                     />
                                 </div>

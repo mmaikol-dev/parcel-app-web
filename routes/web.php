@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\WhatsAppVerificationController;
 use App\Http\Controllers\CourierController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DeliveryRouteController;
@@ -13,6 +14,18 @@ use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', WelcomeController::class)->name('home');
+
+Route::middleware('auth')
+    ->prefix('email/verify/whatsapp')
+    ->name('verification.whatsapp.')
+    ->group(function () {
+        Route::post('send', [WhatsAppVerificationController::class, 'send'])
+            ->middleware('throttle:whatsapp-verification-send')
+            ->name('send');
+        Route::post('confirm', [WhatsAppVerificationController::class, 'verify'])
+            ->middleware('throttle:whatsapp-verification-check')
+            ->name('verify');
+    });
 
 Route::prefix('track')
     ->name('tracking.')

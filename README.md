@@ -19,14 +19,14 @@ The application is built with Laravel 13, PHP 8.3+, Inertia.js 3, React 19, Type
 
 ## What the app does
 
-| Area | What it covers |
-| --- | --- |
-| Dashboard | Parcel and delivery activity for the selected team. |
-| Parcels | Create, search, filter, assign, cancel, inspect, scan, and print parcels. |
-| Tracking | Public lookup by tracking number. Public results show delivery progress without exposing sender or recipient contact details. |
-| Routes | Plan delivery routes, assign a courier, attach parcels, dispatch, and complete the route. |
-| Couriers | View team members who can be assigned to deliveries. |
-| Messages | Review message activity recorded against a parcel and configure SMS or WhatsApp providers. |
+| Area               | What it covers                                                                                                                     |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Dashboard          | Parcel and delivery activity for the selected team.                                                                                |
+| Parcels            | Create, search, filter, assign, cancel, inspect, scan, and print parcels.                                                          |
+| Tracking           | Public lookup by tracking number. Public results show delivery progress without exposing sender or recipient contact details.      |
+| Routes             | Plan delivery routes, assign a courier, attach parcels, dispatch, and complete the route.                                          |
+| Couriers           | View team members who can be assigned to deliveries.                                                                               |
+| Messages           | Review message activity recorded against a parcel and configure SMS or WhatsApp providers.                                         |
 | Accounts and teams | Registration, login, email verification, password reset, team membership, invitations, profile, security, and appearance settings. |
 
 Parcel statuses are `pending`, `picked_up`, `in_transit`, `out_for_delivery`, `delivered`, `exception`, and `cancelled`. A scan creates a parcel event and advances the parcel only along allowed status transitions. Delivered and cancelled parcels are terminal.
@@ -186,6 +186,22 @@ The sending domain in `MAIL_FROM_ADDRESS` must be verified in Resend. Add the DN
 php artisan config:clear
 ```
 
+### WhatsApp account verification
+
+Account verification uses the app-level Meta WhatsApp Cloud API sender because an unverified user cannot configure team integrations yet. Add these values to `.env`:
+
+```dotenv
+WHATSAPP_VERIFICATION_ACCESS_TOKEN=
+WHATSAPP_VERIFICATION_PHONE_NUMBER_ID=
+WHATSAPP_VERIFICATION_TEMPLATE_NAME=verification_code
+WHATSAPP_VERIFICATION_TEMPLATE_LANGUAGE=en_US
+WHATSAPP_VERIFICATION_EXPIRE_MINUTES=10
+WHATSAPP_VERIFICATION_MAX_ATTEMPTS=5
+META_GRAPH_VERSION=v27.0
+```
+
+Create and get approval for an **Authentication** template with a **Copy Code** OTP button in Meta WhatsApp Manager. The template name and language must match the configuration. When the user enters a WhatsApp code successfully, the account is marked verified and the user is redirected to their team. The phone number is used for the code delivery and is not saved on the account. Keep the token in `.env` or your deployment secret store.
+
 ### SMS and WhatsApp
 
 Sign in, open the active team's **Messages → Integrations**, and save that team's provider credentials there.
@@ -215,18 +231,18 @@ The Laravel feature tests cover authentication, teams, parcels, routes, notifica
 
 ## Main code locations
 
-| Path | Responsibility |
-| --- | --- |
-| `routes/web.php` and `routes/settings.php` | Web, team operations, and settings routes. |
-| `app/Http/Controllers/` | Request handling and Inertia page data. |
-| `app/Http/Requests/` | Validation and request authorization. |
-| `app/Models/` | Users, teams, parcels, routes, events, integrations, and messages. |
-| `app/Services/Messaging/ParcelCreationNotifier.php` | Sends creation notifications and records each result. |
-| `app/Enums/ParcelStatus.php` and `app/Enums/RouteStatus.php` | Allowed lifecycle states and transitions. |
-| `database/migrations/` | Database schema. |
-| `database/seeders/` | Local demo account and operations data. |
-| `resources/js/pages/` | Inertia React pages. |
-| `resources/js/components/` | Shared interface components. |
-| `resources/js/routes/` and `resources/js/actions/` | Generated Wayfinder client helpers. |
-| `resources/views/app.blade.php` | HTML shell, app metadata, manifest, and Vite entry. |
-| `public/manifest.webmanifest`, `public/sw.js`, `public/icons/` | PWA metadata, service worker, and app icons. |
+| Path                                                           | Responsibility                                                     |
+| -------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `routes/web.php` and `routes/settings.php`                     | Web, team operations, and settings routes.                         |
+| `app/Http/Controllers/`                                        | Request handling and Inertia page data.                            |
+| `app/Http/Requests/`                                           | Validation and request authorization.                              |
+| `app/Models/`                                                  | Users, teams, parcels, routes, events, integrations, and messages. |
+| `app/Services/Messaging/ParcelCreationNotifier.php`            | Sends creation notifications and records each result.              |
+| `app/Enums/ParcelStatus.php` and `app/Enums/RouteStatus.php`   | Allowed lifecycle states and transitions.                          |
+| `database/migrations/`                                         | Database schema.                                                   |
+| `database/seeders/`                                            | Local demo account and operations data.                            |
+| `resources/js/pages/`                                          | Inertia React pages.                                               |
+| `resources/js/components/`                                     | Shared interface components.                                       |
+| `resources/js/routes/` and `resources/js/actions/`             | Generated Wayfinder client helpers.                                |
+| `resources/views/app.blade.php`                                | HTML shell, app metadata, manifest, and Vite entry.                |
+| `public/manifest.webmanifest`, `public/sw.js`, `public/icons/` | PWA metadata, service worker, and app icons.                       |

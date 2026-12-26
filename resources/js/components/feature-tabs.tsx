@@ -32,6 +32,8 @@ export interface FeatureTabsProps extends Omit<
     onValueChange?: (id: string) => void;
     /** Move to the next tab every this many ms. Pointing at the tabs pauses it. */
     autoplay?: number;
+    /** Advance one tab per wheel gesture while this carousel is centered. */
+    scrollControlled?: boolean;
 }
 
 type Leaving = { id: string; dir: number; key: number };
@@ -124,6 +126,7 @@ export function FeatureTabs({
     defaultValue,
     onValueChange,
     autoplay,
+    scrollControlled = false,
     className = '',
     ...props
 }: FeatureTabsProps) {
@@ -143,7 +146,10 @@ export function FeatureTabs({
     const [line, setLine] = React.useState({ left: 0, width: 0, ready: false });
     const [height, setHeight] = React.useState<number | null>(null);
     const tabRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
+    const rootRef = React.useRef<HTMLDivElement>(null);
     const paneRef = React.useRef<HTMLDivElement | null>(null);
+    const selectRef = React.useRef<(next: number) => void>(() => {});
+    const lastScrollStep = React.useRef(0);
     const setPane = React.useCallback((el: HTMLDivElement | null) => {
         paneRef.current = el;
     }, []);
@@ -168,6 +174,91 @@ export function FeatureTabs({
         onValueChange?.(tab.id);
         if (focus) tabRefs.current[nextIndex]?.focus();
     };
+
+    React.useLayoutEffect(() => {
+        selectRef.current = (next) => select(next);
+    });
+
+    React.useEffect(() => {
+        if (!scrollControlled) return;
+
+        let touchStartY: number | null = null;
+
+        const isCentered = () => {
+            const root = rootRef.current;
+            if (!root) return false;
+
+            const bounds = root.getBoundingClientRect();
+            const readingPoint = window.innerHeight * 0.56;
+            return bounds.top <= readingPoint && bounds.bottom >= readingPoint;
+        };
+
+        const handleWheel = (event: WheelEvent) => {
+            if (event.ctrlKey || Math.abs(event.deltaY) < 15) return;
+            if (!isCentered()) return;
+
+            const direction = event.deltaY > 0 ? 1 : -1;
+            const next = index + direction;
+            if (next < 0 || next >= tabs.length) return;
+
+            event.preventDefault();
+            const now = performance.now();
+            if (now - lastScrollStep.current < 560) return;
+            lastScrollStep.current = now;
+            selectRef.current(next);
+        };
+
+        const handleTouchStart = (event: TouchEvent) => {
+            touchStartY = event.touches[0]?.clientY ?? null;
+        };
+
+        const handleTouchMove = (event: TouchEvent) => {
+            if (touchStartY === null || !isCentered()) return;
+
+            const currentY = event.touches[0]?.clientY;
+            if (currentY === undefined) return;
+
+            const distance = touchStartY - currentY;
+            if (Math.abs(distance) < 12) return;
+
+            const next = index + (distance > 0 ? 1 : -1);
+            if (next >= 0 && next < tabs.length) {
+                event.preventDefault();
+            }
+        };
+
+        const handleTouchEnd = (event: TouchEvent) => {
+            if (touchStartY === null) return;
+
+            const currentY = event.changedTouches[0]?.clientY ?? touchStartY;
+            const distance = touchStartY - currentY;
+            touchStartY = null;
+            if (Math.abs(distance) < 45 || !isCentered()) return;
+
+            const next = index + (distance > 0 ? 1 : -1);
+            if (next < 0 || next >= tabs.length) return;
+
+            const now = performance.now();
+            if (now - lastScrollStep.current < 560) return;
+            lastScrollStep.current = now;
+            selectRef.current(next);
+        };
+
+        window.addEventListener('wheel', handleWheel, { passive: false });
+        window.addEventListener('touchstart', handleTouchStart, {
+            passive: true,
+        });
+        window.addEventListener('touchmove', handleTouchMove, {
+            passive: false,
+        });
+        window.addEventListener('touchend', handleTouchEnd, { passive: true });
+        return () => {
+            window.removeEventListener('wheel', handleWheel);
+            window.removeEventListener('touchstart', handleTouchStart);
+            window.removeEventListener('touchmove', handleTouchMove);
+            window.removeEventListener('touchend', handleTouchEnd);
+        };
+    }, [index, scrollControlled, tabs.length]);
 
     React.useEffect(() => {
         if (!leaving.length) return;
@@ -223,6 +314,7 @@ export function FeatureTabs({
 
     return (
         <div
+            ref={rootRef}
             className={`w-full ${className}`}
             onPointerEnter={() => setPaused(true)}
             onPointerLeave={() => setPaused(false)}
